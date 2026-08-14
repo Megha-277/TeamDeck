@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DocFlow | Team Workspace</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Import Supabase JS SDK via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header>
+    <div class="logo">📂 DocFlow</div>
+    <div id="auth-section">
+      <!-- Login Form (Visible when logged out) -->
+      <form id="login-form">
+        <input type="email" id="email" placeholder="Email" required />
+        <input type="password" id="password" placeholder="Password" required />
+        <button type="submit">Login</button>
+      </form>
+      <!-- User Info (Visible when logged in) -->
+      <div id="user-info" class="hidden">
+        <span id="user-email"></span>
+        <button id="logout-btn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Breadcrumb navigation (shows: Home > Folder Name) -->
+    <div id="breadcrumb">
+      <span id="nav-home" class="clickable">Home (Folders)</span>
+      <span id="nav-current-folder"></span>
+    </div>
+
+    <!-- Admin/Team Controls (Hidden unless logged in) -->
+    <div id="admin-controls" class="hidden">
+      <button id="new-folder-btn">+ New Folder</button>
+      <button id="new-file-btn" class="hidden">+ New File</button>
+    </div>
+
+    <!-- View 1: List of Folders -->
+    <section id="folders-view">
+      <h2>Folders</h2>
+      <div id="folders-grid" class="grid"></div>
+    </section>
+
+    <!-- View 2: List of Files inside a folder (Hidden by default) -->
+    <section id="files-view" class="hidden">
+      <h2 id="current-folder-title">Files</h2>
+      <div id="files-list" class="list"></div>
+    </section>
+
+    <!-- View 3: Individual File Content Reader/Editor (Hidden by default) -->
+    <section id="file-detail-view" class="hidden">
+      <h2 id="file-title"></h2>
+      <div class="meta-info">Posted by: <strong id="file-author"></strong></div>
+      
+      <!-- Display content (Read-Only) -->
+      <div id="file-content" class="content-box"></div>
+
+      <!-- Edit content (Visible to logged-in team members) -->
+      <div id="edit-box" class="hidden">
+        <textarea id="edit-content-input" rows="10"></textarea>
+        <button id="save-file-btn">Save Updates</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
