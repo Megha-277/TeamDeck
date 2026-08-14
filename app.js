@@ -198,7 +198,9 @@ newFileBtn.addEventListener("click", async () => {
 
 // --- 5. FILE DETAIL & EDIT LOGIC ---
 
-function openFile(file) {
+// --- 5. FILE DETAIL & EDIT LOGIC ---
+
+async function openFile(file) {
   currentFileId = file.id;
   fileTitle.textContent = file.title;
   fileAuthor.textContent = file.author_name || "Unknown";
@@ -207,14 +209,14 @@ function openFile(file) {
 
   showView("file-detail");
 
-  // Show edit box if user is logged in
-  if (currentUser) {
+  // Check auth directly so the edit box never gets missed
+  const { data: { user } } = await supabaseClient.auth.getUser();
+  if (user) {
     editBox.classList.remove("hidden");
   } else {
     editBox.classList.add("hidden");
   }
 }
-
 // Save File Edits
 saveFileBtn.addEventListener("click", async () => {
   if (!currentFileId) return;
